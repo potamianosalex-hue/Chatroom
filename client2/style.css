@@ -1,0 +1,144 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f0f2f5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+.chat-container {
+  background-color: #fff;
+  width: 400px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;   /* keeps chatroom and input contained */
+}
+
+
+.chat-container {
+  background-color: #fff;
+  width: 400px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;   /* ensures chatroom stays contained */
+}
+
+.chat-header {
+  text-align: center;
+  background: linear-gradient(90deg, #4a76a8, #6a95c7); /* gradient color */
+  color: white;
+  margin: 0;
+  padding: 15px;
+  font-size: 1.3em;
+  font-weight: bold;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.chatroom {
+  padding: 15px;
+  height: 400px;        /* FIXED height */
+  overflow-y: auto;     /* Scrollbar appears when needed */
+  border-bottom: 1px solid #ddd;
+  background-color: #f9f9f9;
+  box-sizing: border-box; /* ensures padding doesn’t increase height */
+}
+
+.chatroom {
+  padding: 15px;
+  height: 400px;        
+  overflow-y: auto;     
+  border-bottom: 1px solid #ddd;
+  background-color: #f9f9f9;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+/* All bubbles */
+.chatroom .message {
+  padding: 10px 15px;
+  margin-bottom: 8px;
+  border-radius: 15px;
+  display: inline-block;   /* allows bubble width to fit content */
+  word-wrap: break-word;   /* wrap long text */
+  max-width: 70%;          /* optional: prevents extremely long lines */
+}
+
+/* Messages sent by current user */
+.chatroom .message.self {
+  background-color: #4a76a8;
+  color: white;
+  align-self: flex-end; /* aligns bubble to the right */
+  text-align: right;
+}
+
+/* Messages from others */
+.chatroom .message.other {
+  background-color: #e4e6eb;
+  color: black;
+  align-self: flex-start; /* aligns bubble to the left */
+  text-align: left;
+}
+
+.input-container {
+  display: flex;
+  padding: 10px;
+  background-color: #f0f2f5;
+}
+
+.input-container input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 20px;
+  border: 1px solid #ccc;
+  outline: none;
+}
+
+.input-container button {
+  margin-left: 10px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 20px;
+  background-color: #4a76a8;
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.input-container button:hover {
+  background-color: #3b5c85;
+}
+
+.message {
+  position: relative;
+  margin-bottom: 12px;
+  padding: 10px 15px;
+  border-radius: 15px;
+  display: inline-block;
+  max-width: 70%;
+}
+
+/* Default timestamp style */
+.timestamp {
+  font-size: 11px;
+  margin-top: 3px;
+  text-align: right;
+}
+
+/* My own message timestamp (right bubble) */
+.self .timestamp {
+  color: #b1fa94aa;     /* light transparent white */
+}
+
+/* Other user's timestamp (left bubble) */
+.other .timestamp {
+  color: #080808;          /* darker gray */
+}
